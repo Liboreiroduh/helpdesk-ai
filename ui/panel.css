@@ -1,0 +1,113 @@
+:root{
+  --bg:#0b0f14;--card:#131a23;--card2:#0f151d;--line:#24303f;
+  --txt:#e8eef7;--sub:#93a4ba;--ok:#2ecc71;--warn:#f39c12;--err:#e74c3c;
+  --accent:#346ce5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  width:340px;background:var(--bg);color:var(--txt);
+  font:13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:flex;flex-direction:column;gap:12px;padding:14px;overflow-y:auto;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 2px 10px;border-bottom:1px solid var(--line)}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff}
+.brand h1{font-size:15px;letter-spacing:.3px}
+.brand .sub{font-size:11px;color:var(--sub)}
+#btn-panel-toggle{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.card.muted{background:var(--card2)}
+.card-title{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:8px}
+.row.spread{justify-content:space-between}
+.pill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+.pill.loading{background:#3a2f12;color:#f7c948}
+.pill.loaded{background:#12351f;color:#4ade80}
+.pill.error{background:#3a1517;color:#f87171}
+.time{font-size:10px;color:var(--sub)}
+.detail{margin-top:8px;font-size:11px;color:var(--sub);word-break:break-word;min-height:16px}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{background:#233044;border:1px solid #44546a;color:#eaf1ff;border-radius:8px;padding:8px 10px;font-size:12px;cursor:pointer}
+button:hover{background:#324662}
+button.ghost{background:transparent}
+button:disabled{opacity:.45;cursor:default}
+.check{display:flex;align-items:center;gap:8px;font-size:12px;padding:5px 0;color:var(--txt)}
+.check input{accent-color:var(--accent)}
+.roadmap{list-style:none;font-size:11.5px;color:var(--sub);display:flex;flex-direction:column;gap:6px}
+.roadmap b{color:var(--txt)}
+footer{margin-top:auto;padding-top:10px;font-size:10px;color:#67788e;border-top:1px solid var(--line)}
+
+/* ---------- Abas (Fase 2a) ---------- */
+.tabs{display:flex;gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:4px}
+.tab{flex:1;background:transparent;border:none;color:var(--sub);font-size:12px;font-weight:600;padding:7px 4px;border-radius:7px}
+.tab:hover{background:#1a2330;color:var(--txt)}
+.tab.active{background:var(--accent);color:#fff}
+.tabpage{display:flex;flex-direction:column;gap:12px}
+.tabpage[hidden]{display:none}
+
+/* Modo discreto: somente o atalho da extensão permanece sobre o WhatsApp. */
+
+/* A operação diária é conversa + revisão; telemetria fica fora do caminho. */
+
+/* DiagnÃ³sticos e preferÃªncias nÃ£o disputam espaÃ§o com o atendimento. */
+
+/* ---------- IA Ghost (Status) ---------- */
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:3px 0;color:var(--sub)}
+.kv b{color:var(--txt);font-weight:600;text-align:right;word-break:break-word}
+#btn-pause.on{background:#4a2318;border-color:#7a3b26;color:#ffb4a2}
+
+/* ---------- Conversas ---------- */
+.banner{font-size:11.5px;border-radius:10px;padding:9px 10px;border:1px solid}
+.banner.warn{background:#3a2f12;color:#f7c948;border-color:#5a4a1d}
+.stack{display:flex;flex-direction:column;gap:8px}
+.empty{font-size:11.5px;color:var(--sub);padding:4px 0}
+.chat-item{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:6px}
+.chat-head{display:flex;align-items:center;gap:8px}
+.chat-nome{font-weight:600;font-size:12.5px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-id{font-size:10px;color:#67788e}
+.badge{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:12px;text-transform:uppercase;letter-spacing:.4px}
+.badge.pend{background:#3a2f12;color:#f7c948}
+.badge.sugg{background:#13293a;color:#6cc3ff}
+.badge.unread{background:#3a1517;color:#f87171}
+.chat-prev{font-size:11.5px;color:var(--sub);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.chat-prev .voce{color:#7fd49a}
+.chat-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chat-quando{font-size:10px;color:#67788e}
+.chat-modos{display:flex;align-items:center;gap:6px}
+.chat-modos label{font-size:10.5px;color:var(--sub)}
+select{background:#1a2330;border:1px solid #44546a;color:var(--txt);border-radius:8px;padding:6px 8px;font-size:12px;width:100%}
+.chat-modos select{width:auto;flex:1}
+
+/* ---------- Sugestões do copiloto ---------- */
+.sugg-card{background:#13293a;border:1px solid #1f4a66;border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:7px}
+.sugg-head{display:flex;align-items:center;gap:8px}
+.sugg-text{font-size:12px;color:#dceefd;white-space:pre-wrap;word-break:break-word;background:#0d1f2d;border-radius:8px;padding:8px}
+.sugg-actions{display:flex;gap:8px}
+.sugg-actions .ok{background:#12351f;border-color:#1f5c38;color:#4ade80}
+.sugg-actions .no{background:transparent}
+
+/* Sugestões aparecem junto da conversa correspondente, não em uma fila à parte. */
+.card:has(#sugg-list){display:none}
+
+/* ---------- Prompt ---------- */
+textarea{width:100%;background:#1a2330;border:1px solid #44546a;color:var(--txt);border-radius:8px;padding:8px;font:12px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+.field-label{display:block;font-size:11px;color:var(--sub);margin:8px 0 4px}
+input[type="text"],input[type="password"]{width:100%;background:#1a2330;border:1px solid #44546a;color:var(--txt);border-radius:8px;padding:8px;font-size:12px}
+.version-row{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:8px}
+.version-row.active{border-color:#1f5c38;background:#0f2018}
+.version-info{flex:1;display:flex;flex-direction:column}
+.version-info b{font-size:12px;color:var(--txt)}
+.version-info span{font-size:10px;color:var(--sub)}
+.version-row .tag{font-size:9.5px;font-weight:700;color:#4ade80;text-transform:uppercase;letter-spacing:.4px}
+#tr-prompt.dirty{border-color:#5a4a1d}
+
+/* Atividade da IA (pipeline visível) */
+.aiev{display:flex;gap:8px;font-size:11px;color:var(--sub);padding:2px 0;word-break:break-word}
+.aiev .aiev-hora{flex:0 0 auto;color:#5b6b80;font-variant-numeric:tabular-nums}
+.aiev.err{color:#f87171}
+
+/* Botão "Nova conversa" (mini) na linha de modos do chat */
+.chat-modos .mini{padding:2px 8px;font-size:10px;background:#16202b;border:1px solid #24344a;color:#93a4ba;border-radius:6px;cursor:pointer}
+.chat-modos .mini:hover{color:#e8eef7;border-color:#33507a}
+.chat-modos .mini:disabled{opacity:.5;cursor:default}
+#map-out{white-space:pre-wrap;font-size:11px;color:#dceefd;background:#0d1f2d;border-radius:8px;padding:8px;margin-top:6px}

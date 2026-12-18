@@ -1,0 +1,48 @@
+{
+  "name": "helpdesk-ai",
+  "productName": "Helpdesk AI",
+  "version": "0.2.0",
+  "description": "Helpdesk pessoal com IA e WhatsApp Web — aplicativo Windows local",
+  "author": "Helpdesk AI contributors",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/smoke_ghost.js",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.helpdeskai.app",
+    "productName": "Helpdesk AI",
+    "asar": true,
+    "directories": {
+      "output": "release-installer"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "ghost.js",
+      "storage.js",
+      "ui/**/*",
+      "wa/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": ["nsis"],
+      "artifactName": "Helpdesk-AI-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

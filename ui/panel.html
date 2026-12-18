@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+<title>Helpdesk AI</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header id="brand-toggle" class="brand">
+    <div class="logo">✳</div>
+    <div>
+      <h1>HELPDESK AI</h1>
+      <span class="sub">Atendimento SDR · IA Ghost · Fase 2</span>
+    </div>
+  </header>
+
+  <button id="btn-panel-toggle" class="panel-toggle" title="Recolher painel" aria-label="Recolher painel">‹</button>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="status">Status</button>
+    <button class="tab" data-tab="chats">Conversas</button>
+    <button class="tab" data-tab="prompt">Prompt</button>
+    <button class="tab" data-tab="config">Config</button>
+  </nav>
+
+  <main>
+    <!-- ================================ ABA STATUS ================================ -->
+    <section id="tab-status" class="tabpage">
+      <section class="card">
+        <div class="card-title">WhatsApp Web</div>
+        <div class="row"><span id="wa-status" class="pill loading">carregando…</span><span id="wa-time" class="time"></span></div>
+        <div id="wa-detail" class="detail">—</div>
+        <div class="actions">
+          <button id="btn-reload">Recarregar WhatsApp</button>
+          <button id="btn-cache" class="ghost">Atualizar cache (mantém sessão)</button>
+          <button id="btn-devtools" class="ghost">DevTools (diagnóstico)</button>
+        </div>
+        <div class="actions">
+          <button id="btn-map" class="ghost">Mapear interface (diagnóstico)</button>
+        </div>
+        <div id="map-out" class="detail" hidden></div>
+        <div id="cache-feedback" class="detail" hidden></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">IA Ghost</div>
+        <div class="kv"><span>Adaptador do WhatsApp</span><b id="ai-adapter">—</b></div>
+        <div class="kv"><span>Modo global</span><b id="ai-mode">—</b></div>
+        <div class="kv"><span>Treinamento</span><b id="ai-training">—</b></div>
+        <div class="kv"><span>Conexão Ghost</span><b id="ai-apitest">—</b></div>
+        <div class="kv"><span>Chave Ghost</span><b id="ai-key">—</b></div>
+        <div class="actions">
+          <button id="btn-pause">Pausar IA (global)</button>
+        </div>
+        <div id="pause-note" class="detail" hidden>A IA está pausada globalmente: o WhatsApp continua sendo lido, mas nada é respondido nem sugerido.</div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Sistema</div>
+        <label class="check"><input type="checkbox" id="chk-autolaunch"> Iniciar com o Windows</label>
+        <label class="check"><input type="checkbox" id="chk-tray" checked> Fechar para a bandeja</label>
+      </section>
+
+      <section class="card muted">
+        <div class="card-title">Módulos (próximas fases)</div>
+        <ul class="roadmap">
+          <li><b>Fase 2a</b> — Motor IA Ghost + treinamento + modos por conversa (esta versão)</li>
+          <li><b>Fase 2b</b> — Integração Bitrix24</li>
+          <li><b>Fase 5</b> — Fila de atendimento, resumos e transferências</li>
+          <li><b>Fase 6</b> — Instalador Windows (configurado; build/teste pendente)</li>
+        </ul>
+      </section>
+    </section>
+
+    <!-- =============================== ABA CONVERSAS =============================== -->
+    <section id="tab-chats" class="tabpage" hidden>
+      <div id="global-pause-banner" class="banner warn" hidden>IA pausada (global) — as conversas continuam sendo monitoradas.</div>
+
+      <section class="card">
+        <div class="card-title">Atividade da IA</div>
+        <div id="aiev-list" class="stack">
+          <div class="empty">Nenhuma atividade registrada ainda.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Sugestões do copiloto</div>
+        <div id="sugg-list" class="stack">
+          <div class="empty">Nenhuma sugestão pendente.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Conversas vistas</div>
+        <div id="chat-list" class="stack">
+          <div class="empty">Nenhuma conversa registrada ainda. Abra uma conversa no WhatsApp ao lado.</div>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button id="btn-chats-refresh" class="ghost">Atualizar agora</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================================ ABA PROMPT ================================ -->
+    <section id="tab-prompt" class="tabpage" hidden>
+      <section class="card">
+        <div class="card-title">Prompt de treinamento (versão ativa: <span id="tr-version">0</span>)</div>
+        <label class="field-label" for="tr-prompt">Edite o prompt; ao salvar, uma NOVA versão é criada.</label>
+        <textarea id="tr-prompt" rows="12" placeholder="Cole aqui o prompt que preparou para o atendente IA…"></textarea>
+        <div class="row spread" style="margin-top:6px">
+          <span id="tr-count" class="detail">0 / 60.000 caracteres</span>
+          <button id="tr-save">Salvar (nova versão)</button>
+        </div>
+        <div id="tr-status" class="detail">—</div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Versões salvas</div>
+        <div id="tr-versions" class="stack">
+          <div class="empty">Nenhuma versão salva ainda.</div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================================ ABA CONFIG ================================ -->
+    <section id="tab-config" class="tabpage" hidden>
+      <section class="card">
+        <div class="card-title">Chave Ghost</div>
+        <div id="cfg-key-state" class="detail">Nenhuma chave Ghost salva</div>
+        <label class="field-label" for="cfg-key">Nova chave (deixe vazio para manter a atual)</label>
+        <input type="password" id="cfg-key" autocomplete="off" placeholder="Cole sua chave gcli_...">
+        <label class="field-label" for="cfg-endpoint">Endpoint</label>
+        <input type="text" id="cfg-endpoint" spellcheck="false">
+        <label class="field-label" for="cfg-model">Modelo</label>
+        <input type="text" id="cfg-model" spellcheck="false">
+        <label class="field-label" for="cfg-format">Formato da API</label>
+        <select id="cfg-format">
+          <option value="anthropic">anthropic</option>
+          <option value="chat">chat</option>
+          <option value="responses">responses</option>
+        </select>
+        <div class="actions">
+          <button id="cfg-save">Salvar chave/config</button>
+          <button id="cfg-test">Testar conexão</button>
+        </div>
+        <div id="cfg-test-out" class="detail">—</div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Atendimento</div>
+        <label class="field-label" for="cfg-mode">Modo global (conversas sem modo próprio)</label>
+        <select id="cfg-mode">
+          <option value="copiloto">Copiloto (gera sugestão para autorização)</option>
+          <option value="auto">Automático (responde e envia sozinho)</option>
+        </select>
+        <div id="cfg-mode-out" class="detail">—</div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Sistema</div>
+        <label class="check"><input type="checkbox" id="chk-autolaunch-cfg"> Inicializar com o Windows</label>
+      </section>
+    </section>
+  </main>
+
+  <footer>v0.2.0 · execução local, sem VPS · motor Ghost + modos IA/Humano/Copiloto (Fase 2a)</footer>
+
+  <script src="panel.js"></script>
+</body>
+</html>

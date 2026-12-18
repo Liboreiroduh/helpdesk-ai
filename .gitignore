@@ -1,0 +1,9 @@
+node_modules/
+release-installer/
+logs/
+backups/
+userData/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
